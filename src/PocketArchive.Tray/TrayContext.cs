@@ -10,10 +10,12 @@ public sealed class TrayContext : ApplicationContext
     private readonly NotifyIcon _icon;
     private readonly ToolStripMenuItem _status;
     private readonly System.Windows.Forms.Timer _timer;
+    private readonly Icon _brandIcon;
 
     public TrayContext()
     {
         AppPaths.Ensure();
+        _brandIcon = BrandIcon.CreateTrayIcon();
         _status = new ToolStripMenuItem("Status: checking…") { Enabled = false };
 
         var menu = new ContextMenuStrip();
@@ -31,8 +33,8 @@ public sealed class TrayContext : ApplicationContext
 
         _icon = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
-            Text = "Pocket Archive",
+            Icon = _brandIcon,
+            Text = "Pocket Archive (PA)",
             Visible = true,
             ContextMenuStrip = menu
         };
@@ -51,6 +53,7 @@ public sealed class TrayContext : ApplicationContext
         _timer.Stop();
         _icon.Visible = false;
         _icon.Dispose();
+        _brandIcon.Dispose();
         base.ExitThreadCore();
     }
 
@@ -60,12 +63,12 @@ public sealed class TrayContext : ApplicationContext
         {
             using var service = new ServiceController(ServiceName);
             _status.Text = $"Status: {service.Status}";
-            _icon.Text = $"Pocket Archive — {service.Status}";
+            _icon.Text = $"Pocket Archive (PA) — {service.Status}";
         }
         catch
         {
             _status.Text = "Status: service not installed";
-            _icon.Text = "Pocket Archive — service not installed";
+            _icon.Text = "Pocket Archive (PA) — service not installed";
         }
     }
 
