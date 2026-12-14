@@ -22,11 +22,20 @@
 - archive health report
 - explicit last-success/last-failure status in tray UI
 
-## 0.3 — distribution
+## 0.3 — professional Windows distribution
 
+- PA branding embedded into executable and installer
+- WiX-based installer
+- clean in-place upgrade
+- stop service/tray before replacement
+- remove superseded application files before installing the new version
+- preserve ProgramData, API credentials and archive files
+- transactional rollback to previous binaries on failed upgrade
+- Add/Remove Programs registration
+- Start Menu entry
 - signed installer
-- automatic upgrade path
 - GitHub Releases workflow
+- versioned release artefacts
 - optional portable mode
 
 ## Later
