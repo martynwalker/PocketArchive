@@ -1,6 +1,12 @@
-# Pocket Archive
+<p align="center">
+  <img src="assets/pa-logo.svg" alt="Pocket Archive PA logo" width="180">
+</p>
+
+# Pocket Archive (PA)
 
 Pocket Archive is a Windows utility that keeps a local, durable archive of your Pocket recordings.
+
+The **PA** monogram is deliberate: Pocket Archive first, Personal Assistant if you are feeling generous.
 
 It runs independently of ChatGPT and Pocket's retention window. A Windows Service polls the Pocket Public API, downloads new or changed recordings, and writes:
 
@@ -41,6 +47,10 @@ Pocket Archive\
 ```
 
 Deleting a recording from Pocket does not delete the local archive.
+
+## Branding
+
+The official mark is the rounded navy **PA** monogram with the gold archive tray. The Windows tray icon uses the same visual language and is generated locally by the application, so no external image service is required at runtime.
 
 ## Licence
 
