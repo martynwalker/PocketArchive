@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pocket Archive PA logo</title>
+  <desc id="desc">White interlocking PA monogram on a navy rounded square with a gold archive tray.</desc>
+  <rect x="16" y="16" width="480" height="480" rx="86" fill="#08285f"/>
+  <text x="82" y="338" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="290" font-weight="800">P</text>
+  <text x="190" y="382" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="280" font-weight="800">A</text>
+  <rect x="235" y="360" width="160" height="68" rx="18" fill="#f6b51f"/>
+  <rect x="265" y="335" width="100" height="15" rx="7" fill="#f6b51f"/>
+  <rect x="278" y="310" width="74" height="15" rx="7" fill="#f6b51f"/>
+  <rect x="294" y="382" width="42" height="12" rx="6" fill="#08285f"/>
+</svg>
