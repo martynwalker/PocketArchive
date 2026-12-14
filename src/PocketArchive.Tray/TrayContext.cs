@@ -74,7 +74,7 @@ public sealed class TrayContext : ApplicationContext
     private void StartService() => Program.Request("--start");
     private void StopService() => Program.Request("--stop");
     private void SyncNow() => Program.Request("--sync");
-    private void ShowSettings() => Program.Request("--settings");
-    private static void OpenArchive() => Program.Request("--archive");
-    private static void OpenLogs() => Program.Request("--logs");
+    private void ShowSettings() => Program.ViewSettings();
+    private static void OpenArchive() => Program.OpenFolder(false);
+    private static void OpenLogs() => Program.OpenFolder(true);
 }

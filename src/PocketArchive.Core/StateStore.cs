@@ -41,12 +41,36 @@ public sealed class StateStore
     public RecordingState? TryGet(string id) =>
         _items.TryGetValue(id, out var value) ? value : null;
 
-    public void Commit(RecordingState state)
+    public static void RelocateArchive(string from, string to)
     {
-        _items[state.Id] = state;
+        if (!File.Exists(AppPaths.StateFile)) return;
+        var store = Load();
+        var source = Path.TrimEndingDirectorySeparator(Path.GetFullPath(from));
+        var target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(to));
+        foreach (var item in store._items.Values)
+        {
+            var current = Path.GetFullPath(item.LocalDirectory);
+            if (!current.StartsWith(source + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new IOException("An indexed recording is outside the previous archive folder. No archive path was changed: " + current);
+            var next = Path.Combine(target, Path.GetRelativePath(source, current));
+            if (!Directory.Exists(next))
+                throw new IOException("An indexed recording is missing from the copied archive: " + next);
+            item.LocalDirectory = next;
+        }
+        store.Save();
+    }
+
+    private void Save()
+    {
         var temp = AppPaths.StateFile + ".tmp";
         File.WriteAllText(temp, JsonSerializer.Serialize(_items, JsonOptions));
         File.Move(temp, AppPaths.StateFile, true);
+    }
+
+    public void Commit(RecordingState state)
+    {
+        _items[state.Id] = state;
+        Save();
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()

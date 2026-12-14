@@ -28,9 +28,9 @@ public sealed class ArchiveSettings
     public void Save()
     {
         AppPaths.Ensure();
-        File.WriteAllText(
-            AppPaths.SettingsFile,
-            JsonSerializer.Serialize(this, JsonOptions));
+        var temp = AppPaths.SettingsFile + ".tmp";
+        File.WriteAllText(temp, JsonSerializer.Serialize(this, JsonOptions));
+        File.Move(temp, AppPaths.SettingsFile, true);
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()

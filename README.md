@@ -52,6 +52,10 @@ Deleting a recording from Pocket does not delete the local archive.
 
 See [Releases](https://github.com/martynwalker/PocketArchive/releases) for tested unsigned x64 MSI previews when available. The installer registers the Windows service and Start Menu/tray startup, cleanly replaces MSI-owned binaries during upgrades, and retains your data. It runs without a separate .NET runtime. See [installer and migration instructions](docs/INSTALLER.md) before installing, especially if you used the earlier PowerShell scripts. The current preview must not be your only copy until a live Pocket sync has been verified.
 
+## Archive location and folder access
+
+On first setup, Pocket Archive recommends a dedicated `Pocket Archive` folder inside the signed-in user's actual Windows Documents folder (including OneDrive Known Folder redirection). Choose Change settings once to approve configuration and folder permissions. Viewing settings and opening the archive or logs then requires no elevation. Existing ProgramData archives can be copied and SHA-256 verified into Documents; the originals remain untouched. The API key, state and configuration stay private. Cloud backup depends on your own provider and locally available files; the service cannot rely on session-only mapped drives.
+
 ## Branding
 
 The official mark is the rounded navy **PA** monogram with the gold archive tray. The approved PA icon is embedded in the executables and MSI and used by the tray. No external image service is required at runtime.
