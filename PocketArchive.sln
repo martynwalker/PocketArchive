@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PocketArchive.Core", "src\PocketArchive.Core\PocketArchive.Core.csproj", "{10101010-1010-1010-1010-101010101010}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PocketArchive.Service", "src\PocketArchive.Service\PocketArchive.Service.csproj", "{20202020-2020-2020-2020-202020202020}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PocketArchive.Tray", "src\PocketArchive.Tray\PocketArchive.Tray.csproj", "{30303030-3030-3030-3030-303030303030}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {10101010-1010-1010-1010-101010101010}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {10101010-1010-1010-1010-101010101010}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {10101010-1010-1010-1010-101010101010}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {10101010-1010-1010-1010-101010101010}.Release|Any CPU.Build.0 = Release|Any CPU
+        {20202020-2020-2020-2020-202020202020}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {20202020-2020-2020-2020-202020202020}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {20202020-2020-2020-2020-202020202020}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {20202020-2020-2020-2020-202020202020}.Release|Any CPU.Build.0 = Release|Any CPU
+        {30303030-3030-3030-3030-303030303030}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {30303030-3030-3030-3030-303030303030}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {30303030-3030-3030-3030-303030303030}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {30303030-3030-3030-3030-303030303030}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal
