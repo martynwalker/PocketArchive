@@ -14,7 +14,6 @@ public sealed class TrayContext : ApplicationContext
 
     public TrayContext()
     {
-        AppPaths.Ensure();
         _brandIcon = BrandIcon.CreateTrayIcon();
         _status = new ToolStripMenuItem("Status: checking…") { Enabled = false };
 
@@ -72,74 +71,10 @@ public sealed class TrayContext : ApplicationContext
         }
     }
 
-    private void StartService()
-    {
-        try
-        {
-            using var service = new ServiceController(ServiceName);
-            service.Refresh();
-            if (service.Status == ServiceControllerStatus.Stopped)
-            {
-                service.Start();
-                service.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(20));
-            }
-            RefreshStatus();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "Pocket Archive", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void StopService()
-    {
-        try
-        {
-            using var service = new ServiceController(ServiceName);
-            service.Refresh();
-            if (service.CanStop && service.Status == ServiceControllerStatus.Running)
-            {
-                service.Stop();
-                service.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20));
-            }
-            RefreshStatus();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "Pocket Archive", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void SyncNow()
-    {
-        try
-        {
-            AppPaths.Ensure();
-            File.WriteAllText(AppPaths.SyncRequestFile, DateTimeOffset.UtcNow.ToString("O"));
-            StartService();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "Pocket Archive", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void ShowSettings()
-    {
-        using var form = new SettingsForm();
-        form.ShowDialog();
-    }
-
-    private static void OpenArchive()
-    {
-        var path = ArchiveSettings.Load().ArchiveRoot;
-        Directory.CreateDirectory(path);
-        Process.Start(new ProcessStartInfo("explorer.exe", path) { UseShellExecute = true });
-    }
-
-    private static void OpenLogs()
-    {
-        AppPaths.Ensure();
-        Process.Start(new ProcessStartInfo("explorer.exe", AppPaths.LogDirectory) { UseShellExecute = true });
-    }
+    private void StartService() => Program.Request("--start");
+    private void StopService() => Program.Request("--stop");
+    private void SyncNow() => Program.Request("--sync");
+    private void ShowSettings() => Program.Request("--settings");
+    private static void OpenArchive() => Program.Request("--archive");
+    private static void OpenLogs() => Program.Request("--logs");
 }

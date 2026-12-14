@@ -3,9 +3,11 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>..\..\assets\pa.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\PocketArchive.Core\PocketArchive.Core.csproj" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <EmbeddedResource Include="..\..\assets\pa.ico" LogicalName="PocketArchive.PA.ico" />
   </ItemGroup>
 </Project>

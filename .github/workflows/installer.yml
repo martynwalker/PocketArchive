@@ -1,0 +1,82 @@
+name: Windows installer
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build synthetic previous package
+        shell: pwsh
+        run: |
+          ./scripts/publish.ps1 -Version 0.1.0
+          ./scripts/build-msi.ps1 -Version 0.1.0 -TestOld -Output artifacts/previous-test.msi
+      - name: Build candidate and rollback fixture
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          ./scripts/publish.ps1 -Version $version
+          ./scripts/build-msi.ps1 -Version $version
+          ./scripts/build-msi.ps1 -Version $version -TestFail -Output artifacts/rollback-test.msi
+      - name: Exercise install, rollback, upgrade and uninstall
+        shell: powershell
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          ./scripts/test-installer.ps1 -OldMsi artifacts/previous-test.msi -NewMsi "artifacts/PocketArchive-$version-x64.msi" -FailMsi artifacts/rollback-test.msi
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-test-logs
+          path: artifacts/installer-tests/
+          if-no-files-found: ignore
+      - name: Package verified candidate
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          $msi = Get-Item "artifacts/PocketArchive-$version-x64.msi"
+          "$((Get-FileHash $msi.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($msi.Name)" | Set-Content "artifacts/$($msi.Name).sha256" -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketArchive-Windows-x64
+          path: |
+            artifacts/PocketArchive-*-x64.msi
+            artifacts/PocketArchive-*-x64.msi.sha256
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'martynwalker/PocketArchive'
+    needs: installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pocketarchive-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: PocketArchive-Windows-x64
+          path: release
+      - name: Publish tested unsigned preview once per version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(tr -d '\r\n' < VERSION)"
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version already released; refusing to overwrite immutable release assets."
+            exit 0
+          fi
+          gh release create "$tag" release/PocketArchive-"$version"-x64.msi release/PocketArchive-"$version"-x64.msi.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Pocket Archive $version (Windows preview)" --notes "Unsigned x64 MSI preview. Automated installer lifecycle and fixture-preservation tests passed. Live Pocket API, archive completeness and interactive Windows usability still require acceptance testing. Not yet a sole backup."

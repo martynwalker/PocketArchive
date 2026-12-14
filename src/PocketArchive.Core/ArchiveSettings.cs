@@ -4,7 +4,7 @@ namespace PocketArchive.Core;
 
 public sealed class ArchiveSettings
 {
-    public string ArchiveRoot { get; set; } = @"C:\Pocket Archive";
+    public string ArchiveRoot { get; set; } = Path.Combine(AppPaths.ProgramData, "Archive");
     public int PollMinutes { get; set; } = 15;
     public bool KeepHistory { get; set; } = true;
     public int RequestTimeoutSeconds { get; set; } = 60;

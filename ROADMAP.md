@@ -24,8 +24,8 @@
 
 ## 0.3 — professional Windows distribution
 
-- PA branding embedded into executable and installer
-- WiX-based installer
+- PA branding embedded into executable and installer (implemented; awaiting CI)
+- WiX-based installer (implemented; awaiting CI)
 - clean in-place upgrade
 - stop service/tray before replacement
 - remove superseded application files before installing the new version
@@ -33,7 +33,7 @@
 - transactional rollback to previous binaries on failed upgrade
 - Add/Remove Programs registration
 - Start Menu entry
-- signed installer
+- trusted code-signing certificate and signed installer (outstanding)
 - GitHub Releases workflow
 - versioned release artefacts
 - optional portable mode
