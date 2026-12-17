@@ -17,6 +17,20 @@ function Show-MsiLogTail([string]$Path) {
         Get-Content -LiteralPath $Path -Tail 60 -ErrorAction Continue | Write-Host
     }
 }
+function Start-TestProcess([string]$Executable, [string]$Arguments) {
+    # Own the native process handle directly. Windows PowerShell's
+    # Start-Process -PassThru can lose the exit code after a separate wait.
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = Join-Path "$env:SystemRoot\System32" $Executable
+    $info.Arguments = $Arguments
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $info
+    if (-not $process.Start()) { throw "Could not start $Executable." }
+    $null = $process.Handle
+    return $process
+}
 function Invoke-Msi([string]$Action, [string]$Msi, [string]$Name, [bool]$MustFail = $false) {
     $path = (Resolve-Path -LiteralPath $Msi).Path
     $log = Join-Path $Logs "$Name.log"
@@ -24,12 +38,14 @@ function Invoke-Msi([string]$Action, [string]$Msi, [string]$Name, [bool]$MustFai
     # Start-Process -Wait can wait for descendants of msiexec. Wait for the
     # specific client process instead, with a deadline. Flush the MSI log
     # after each line so diagnostics survive even a stuck transaction.
-    $p = Start-Process msiexec.exe -ArgumentList @($Action, ('"' + $path + '"'), '/qn', '/norestart', '/L*v!', ('"' + $log + '"')) -PassThru -NoNewWindow
+    $arguments = '{0} "{1}" /qn /norestart /L*v! "{2}"' -f $Action, $path, $log
+    $p = Start-TestProcess 'msiexec.exe' $arguments
     try {
         if (-not $p.WaitForExit(120000)) {
             throw "$Name timed out after 120 seconds (msiexec PID $($p.Id)). See $log"
         }
-        $code = $p.ExitCode
+        $code = $p.get_ExitCode()
+        if ($null -eq $code) { throw "$Name exited without reporting its exit code." }
         Write-Phase "$Name exited with code $code"
         if ($MustFail) {
             if ($code -ne 1603) { throw "$Name expected 1603, got $code." }
@@ -46,10 +62,11 @@ function Set-TestServiceState([string]$Command, [string]$Target) {
     $service = Get-Service PocketArchive
     if ($service.Status.ToString() -ne $Target) {
         Write-Phase "$Command PocketArchive service"
-        $p = Start-Process sc.exe -ArgumentList @($Command, 'PocketArchive') -PassThru -NoNewWindow
+        $p = Start-TestProcess 'sc.exe' "$Command PocketArchive"
         try {
             if (-not $p.WaitForExit(30000)) { throw "Service control '$Command' timed out." }
-            if ($p.ExitCode -ne 0) { throw "Service control '$Command' returned $($p.ExitCode)." }
+            $code = $p.get_ExitCode()
+            if ($code -ne 0) { throw "Service control '$Command' returned $code." }
         } finally {
             $p.Dispose()
         }
