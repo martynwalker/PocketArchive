@@ -18,6 +18,8 @@
             Message="An earlier non-MSI Pocket Archive service is installed. Follow the migration instructions in the repository before installing this package." />
     <ui:WixUI Id="WixUI_Minimal" />
     <WixVariable Id="WixUILicenseRtf" Value="$(var.LicensePath)" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.BannerPath)" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.DialogPath)" />
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Pocket Archive">
         <Component Id="ServiceBinary" Guid="{DC268A21-4ABC-45C6-864E-72BED7903C49}" Bitness="always64">

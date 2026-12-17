@@ -31,6 +31,6 @@ foreach ($extension in @("WixToolset.UI.wixext","WixToolset.Util.wixext")) {
 }
 $old = [int]$TestOld.IsPresent
 $fail = [int]$TestFail.IsPresent
-& $wix build (Join-Path $Root "installer\PocketArchive.wxs") -arch x64 -culture en-US -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d "Version=$Version" -d "Payload=$Payload" -d "IconPath=$(Join-Path $Root 'assets\pa.ico')" -d "LicensePath=$license" -d "TestOld=$old" -d "TestFail=$fail" -out $Output
+& $wix build (Join-Path $Root "installer\PocketArchive.wxs") -arch x64 -culture en-US -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d "Version=$Version" -d "Payload=$Payload" -d "IconPath=$(Join-Path $Root 'assets\pa.ico')" -d "BannerPath=$(Join-Path $Root 'assets\installer-banner.png')" -d "DialogPath=$(Join-Path $Root 'assets\installer-dialog.png')" -d "LicensePath=$license" -d "TestOld=$old" -d "TestFail=$fail" -out $Output
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Output -PathType Leaf)) { throw "WiX build failed." }
 Write-Host "Built $Output"

@@ -67,7 +67,7 @@ jobs:
         with:
           name: PocketArchive-Windows-x64
           path: release
-      - name: Publish tested unsigned preview once per version
+      - name: Publish tested unsigned release once per version
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -79,4 +79,11 @@ jobs:
             echo "Version already released; refusing to overwrite immutable release assets."
             exit 0
           fi
-          gh release create "$tag" release/PocketArchive-"$version"-x64.msi release/PocketArchive-"$version"-x64.msi.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Pocket Archive $version (Windows preview)" --notes "Unsigned x64 MSI preview. Automated installer lifecycle and fixture-preservation tests passed. Live Pocket API, archive completeness and interactive Windows usability still require acceptance testing. Not yet a sole backup."
+          if [[ "$version" == 0.* ]]; then
+            options=(--prerelease --title "Pocket Archive $version (Windows preview)")
+            notes="Unsigned x64 MSI preview. Automated installer lifecycle and fixture-preservation tests passed. Verify live Pocket syncing before relying on the archive."
+          else
+            options=(--latest --title "Pocket Archive $version")
+            notes="Stable Windows x64 release. The MSI includes the PA logo in its setup screens and retains existing archives, settings and credentials during upgrades. Automated installer lifecycle and fixture-preservation tests passed. The archival functionality was accepted by the maintainer in real-world use before version 1.0.0. The installer is unsigned; verify its SHA-256 checksum. Confirm a successful sync on your own machine and keep an independent copy of important records. Released under the MIT licence."
+          fi
+          gh release create "$tag" release/PocketArchive-"$version"-x64.msi release/PocketArchive-"$version"-x64.msi.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "${options[@]}" --notes "$notes"

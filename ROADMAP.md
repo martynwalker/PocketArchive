@@ -1,47 +1,25 @@
 # Roadmap
 
-## 0.1 — archival core
+## 1.0 — released functionality
 
-- Pocket Public API authentication
-- paginated discovery
-- Summary.md
-- Transcript.md
-- Metadata.json
-- retained version history
-- Windows Service
-- tray controls
-- configurable polling
+- Local archiving of Pocket summaries, transcripts and metadata
+- Retained version history
+- Windows Service, tray controls and configurable polling
 - DPAPI-protected API key
+- Default Documents archive suggestion and verified relocation
+- Branded WiX installer, Start Menu entry and automatic startup
+- Transactional upgrades, obsolete installer-owned file removal and data preservation
+- Versioned GitHub releases and SHA-256 checksums
 
-## 0.2 — robustness
+## Possible future improvements
 
-- hash manifest
-- structured Windows Event Log output
-- retry/backoff policy
-- API rate-limit handling
-- archive health report
-- explicit last-success/last-failure status in tray UI
+No additional features are committed for the current release. Candidates for future versions include:
 
-## 0.3 — professional Windows distribution
-
-- PA branding embedded into executable and installer (implemented; awaiting CI)
-- WiX-based installer (implemented; awaiting CI)
-- clean in-place upgrade
-- stop service/tray before replacement
-- remove superseded application files before installing the new version
-- preserve ProgramData, API credentials and archive files
-- transactional rollback to previous binaries on failed upgrade
-- Add/Remove Programs registration
-- Start Menu entry
-- trusted code-signing certificate and signed installer (outstanding)
-- GitHub Releases workflow
-- versioned release artefacts
-- optional portable mode
-
-## Later
-
-- optional audio archiving
-- optional Pocket webhook accelerator
-- configurable export templates
+- Trusted code-signing certificate and signed installer
+- Enhanced archive health and integrity reporting
+- Optional audio archiving
+- Optional Pocket webhook accelerator
+- Configurable export templates
 - SQLite state catalogue
 - NAS/cloud mirror targets
+- Optional portable mode

@@ -48,9 +48,9 @@ Pocket Archive\
 
 Deleting a recording from Pocket does not delete the local archive.
 
-## Windows installer (preview)
+## Windows installer
 
-See [Releases](https://github.com/martynwalker/PocketArchive/releases) for tested unsigned x64 MSI previews when available. The installer registers the Windows service and Start Menu/tray startup, cleanly replaces MSI-owned binaries during upgrades, and retains your data. It runs without a separate .NET runtime. See [installer and migration instructions](docs/INSTALLER.md) before installing, especially if you used the earlier PowerShell scripts. The current preview must not be your only copy until a live Pocket sync has been verified.
+See [Releases](https://github.com/martynwalker/PocketArchive/releases) for the stable Windows x64 release and its SHA-256 checksum. The installer registers the Windows service and Start Menu/tray startup, cleanly replaces MSI-owned binaries during upgrades, and retains your data. It runs without a separate .NET runtime. See [installer and migration instructions](docs/INSTALLER.md) before installing, especially if you used the earlier PowerShell scripts. Version 1.0.0 is the first stable release, following maintainer acceptance of the working application. The installer is unsigned; Windows may display an Unknown Publisher warning. Verify a successful sync on your own account and keep a separate copy of important records.
 
 ## Archive location and folder access
 
@@ -58,7 +58,7 @@ On first setup, Pocket Archive recommends a dedicated `Pocket Archive` folder in
 
 ## Branding
 
-The official mark is the rounded navy **PA** monogram with the gold archive tray. The approved PA icon is embedded in the executables and MSI and used by the tray. No external image service is required at runtime.
+The official mark is the rounded navy **PA** monogram with the gold archive tray. The approved PA icon is embedded in the executables and MSI, displayed in the setup wizard and used by the tray. No external image service is required at runtime.
 
 ## Licence
 
